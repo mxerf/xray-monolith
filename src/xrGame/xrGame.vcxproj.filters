@@ -6267,6 +6267,9 @@
     <ClInclude Include="game_cl_teamdeathmatch_snd_messages.h">
       <Filter>Core\Server\Games\client\team_deathmatch</Filter>
     </ClInclude>
+    <ClInclude Include="game_cl_coop.h">
+      <Filter>Core\Server\Games\client\single</Filter>
+    </ClInclude>
     <ClInclude Include="game_cl_single.h">
       <Filter>Core\Server\Games\client\single</Filter>
     </ClInclude>
@@ -6479,6 +6482,9 @@
     </ClInclude>
     <ClInclude Include="game_sv_deathmatch.h">
       <Filter>Core\Server\Games\server\deathmatch</Filter>
+    </ClInclude>
+    <ClInclude Include="game_sv_coop.h">
+      <Filter>Core\Server\Games\server\single</Filter>
     </ClInclude>
     <ClInclude Include="game_sv_single.h">
       <Filter>Core\Server\Games\server\single</Filter>
@@ -9836,6 +9842,9 @@
     <ClCompile Include="game_cl_teamdeathmatch.cpp">
       <Filter>Core\Server\Games\client\team_deathmatch</Filter>
     </ClCompile>
+    <ClCompile Include="game_cl_coop.cpp">
+      <Filter>Core\Server\Games\client\single</Filter>
+    </ClCompile>
     <ClCompile Include="game_cl_single.cpp">
       <Filter>Core\Server\Games\client\single</Filter>
     </ClCompile>
@@ -10033,6 +10042,9 @@
     </ClCompile>
     <ClCompile Include="game_sv_deathmatch_process_event.cpp">
       <Filter>Core\Server\Games\server\deathmatch</Filter>
+    </ClCompile>
+    <ClCompile Include="game_sv_coop.cpp">
+      <Filter>Core\Server\Games\server\single</Filter>
     </ClCompile>
     <ClCompile Include="game_sv_single.cpp">
       <Filter>Core\Server\Games\server\single</Filter>

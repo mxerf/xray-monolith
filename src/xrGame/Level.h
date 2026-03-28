@@ -442,6 +442,10 @@ IC CPHCommander& CLevel::ph_commander_physics_worldstep()
 
 IC bool OnServer() { return Level().IsServer(); }
 IC bool OnClient() { return Level().IsClient(); }
-IC bool IsGameTypeSingle() { return (g_pGamePersistent->GameType() == eGameIDSingle); }
+IC bool IsGameTypeSingle()
+{
+	u32 gt = g_pGamePersistent->GameType();
+	return (gt == eGameIDSingle || gt == eGameIDCoop);
+}
 
 extern bool g_bDebugEvents;

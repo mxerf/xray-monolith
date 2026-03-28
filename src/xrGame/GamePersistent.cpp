@@ -230,6 +230,9 @@ LPCSTR GameTypeToString(EGameIDs gt, bool bShort)
 	case eGameIDTeamDominationZone:
 		return (bShort) ? "tdz" : "teamdominationzone";
 		break;
+	case eGameIDCoop:
+		return "coop";
+		break;
 	default:
 		return "---";
 	}
@@ -251,6 +254,8 @@ EGameIDs ParseStringToGameType(LPCSTR str)
 		return eGameIDDominationZone;
 	else if (!xr_strcmp(str, "teamdominationzone"))
 		return eGameIDTeamDominationZone;
+	else if (!xr_strcmp(str, "coop"))
+		return eGameIDCoop;
 	else
 		return eGameIDNoGame; //EGameIDs
 }
@@ -262,7 +267,7 @@ void CGamePersistent::UpdateGameType()
 	m_game_params.m_e_game_type = ParseStringToGameType(m_game_params.m_game_type);
 
 
-	if (m_game_params.m_e_game_type == eGameIDSingle)
+	if (m_game_params.m_e_game_type == eGameIDSingle || m_game_params.m_e_game_type == eGameIDCoop)
 		g_current_keygroup = _sp;
 	else
 		g_current_keygroup = _mp;
@@ -919,7 +924,7 @@ void CGamePersistent::LoadTitle(bool change_tip, shared_str map_name)
 		string512 buff;
 		u8 tip_num;
 		::luabind::functor<u8> m_functor;
-		bool is_single = !xr_strcmp(m_game_params.m_game_type, "single");
+		bool is_single = !xr_strcmp(m_game_params.m_game_type, "single") || !xr_strcmp(m_game_params.m_game_type, "coop");
 		if (is_single)
 		{
 			R_ASSERT(ai().script_engine().functor("loadscreen.get_tip_number", m_functor));
